@@ -1058,6 +1058,8 @@
       flex-direction: column;
       gap: 24px;
       max-width: 800px;
+      margin: 0 auto; /* 👈 加上这一行，让整个卡片列表居中 */
+      width: 100%;
     }
 
     .log-card {
@@ -1816,7 +1818,8 @@
       background: var(--border);
       border-radius: 4px;
     }
-        /* ==================== PMT 预选成绩单样式 (还原截图) ==================== */
+
+    /* ==================== PMT 预选成绩单样式 (还原截图) ==================== */
     .pmt-preview-list {
       display: flex;
       flex-direction: column;
@@ -1842,7 +1845,8 @@
     .preview-left {
       width: 120px;
       flex-shrink: 0;
-      background: #1a2235; /* 深蓝黑底色 */
+      background: #1a2235;
+      /* 深蓝黑底色 */
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1856,9 +1860,17 @@
       color: #4ea1ff;
     }
 
-    .rank-top3 { color: #eab308; }
-    .rank-top8 { color: #ef4444; }
-    .rank-top16 { color: #3b82f6; }
+    .rank-top3 {
+      color: #eab308;
+    }
+
+    .rank-top8 {
+      color: #ef4444;
+    }
+
+    .rank-top16 {
+      color: #3b82f6;
+    }
 
     /* 右侧内容 */
     .preview-right {
@@ -1908,6 +1920,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       padding-bottom: 10px;
     }
+
     .preview-song-row:last-child {
       border-bottom: none;
       padding-bottom: 0;
@@ -1948,22 +1961,26 @@
       color: #fff;
       font-weight: 900;
     }
-        /* ==================== 年度爱曲样式 ==================== */
+
+    /* ==================== 年度爱曲样式 ==================== */
     .yearly-fav-section {
       max-width: 900px;
       margin: 0 auto;
     }
+
     .yearly-fav-title {
       font-size: 22px;
       color: var(--accent);
       margin-bottom: 20px;
       padding-left: 4px;
     }
+
     .yearly-fav-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
+
     .yearly-fav-card {
       display: flex;
       background: var(--bg-card);
@@ -1972,9 +1989,11 @@
       overflow: hidden;
       transition: border-color 0.3s;
     }
+
     .yearly-fav-card:hover {
       border-color: var(--accent);
     }
+
     .yf-left {
       width: 80px;
       flex-shrink: 0;
@@ -1984,15 +2003,26 @@
       justify-content: center;
       border-right: 1px solid var(--border);
     }
+
     .yf-rank {
       font-size: 22px;
       font-weight: 900;
       font-family: monospace;
       color: #4ea1ff;
     }
-    .rank-top3 { color: #eab308; }
-    .rank-top8 { color: #ef4444; }
-    .rank-top16 { color: #3b82f6; }
+
+    .rank-top3 {
+      color: #eab308;
+    }
+
+    .rank-top8 {
+      color: #ef4444;
+    }
+
+    .rank-top16 {
+      color: #3b82f6;
+    }
+
     .yf-right {
       flex-grow: 1;
       padding: 14px 20px;
@@ -2000,15 +2030,18 @@
       flex-direction: column;
       gap: 4px;
     }
+
     .yf-title {
       font-size: 18px;
       font-weight: bold;
       color: #fff;
     }
+
     .yf-artist {
       font-size: 13px;
       color: var(--text-dim);
     }
+
     .yf-stats {
       display: flex;
       gap: 16px;
@@ -2017,9 +2050,68 @@
       font-family: monospace;
       flex-wrap: wrap;
     }
-    .yf-total { color: var(--accent); font-weight: bold; }
-    .yf-normal { color: #aaa; }
-    .yf-truelove { color: #ef4444; }
+
+    .yf-total {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .yf-normal {
+      color: #aaa;
+    }
+
+    .yf-truelove {
+      color: #ef4444;
+    }
+
+    /* --- 美化表格横向滚动条 --- */
+    .table-wrapper::-webkit-scrollbar {
+      height: 8px;
+      /* 滚动条高度 */
+    }
+
+    .table-wrapper::-webkit-scrollbar-track {
+      background: var(--bg-elev);
+      /* 轨道颜色（深色） */
+      border-radius: 4px;
+    }
+
+    .table-wrapper::-webkit-scrollbar-thumb {
+      background: #4a4a55;
+      /* 滑块颜色（不那么刺眼的灰色） */
+      border-radius: 4px;
+      border: 2px solid var(--bg-elev);
+    }
+
+    .table-wrapper::-webkit-scrollbar-thumb:hover {
+      background: var(--text-dim);
+    }
+
+    /* --- 加宽表格最小宽度，避免列挤在一起 --- */
+    table.diff-table {
+      min-width: 1100px !important;
+      /* 原来可能是 800px，调大后列会宽敞很多 */
+    }
+
+    /* --- 物量分析占位符样式 --- */
+    .empty-analysis {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 120px;
+      background: var(--bg-elev);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      color: var(--text-dim);
+      font-size: 14px;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+
+    .empty-analysis:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
   </style>
 </head>
 
@@ -2071,7 +2163,7 @@
           <span class="nav-trigger">其他 <span class="caret">▼</span></span>
           <div class="dropdown">
             <a onclick="showChangelog()">更新日志</a>
-            <a onclick="showComingSoon('关于我们')">关于本站</a>
+            <a onclick="showAbout()">关于本站</a>
           </div>
         </div>
       </nav>
@@ -3234,7 +3326,8 @@
             difficulties: [
               { level: "EZ", rating: 5.5, noteCount: 246, charterName: "Clutter", charter: "Clutter", tap: 133, drag: 27, hold: 80, flick: 6, line: 6 },
               { level: "HD", rating: 11.2, noteCount: 614, charterName: "ɹǝʇʇnןƆ", charter: "Clutter", tap: 301, drag: 244, hold: 37, flick: 32, line: 7 },
-              { level: "IN", rating: 15.5, noteCount: 820, charterName: "פuɐqsǝפ ˙sʌ uoıʇɐuɹǝʇ", charter: "阿爽 & Gausbon", tap: 590, drag: 103, hold: 100, flick: 27, line: 24 }]
+              { level: "IN", rating: 15.5, noteCount: 820, charterName: "פuɐqsǝפ ˙sʌ uoıʇɐuɹǝʇ", charter: "阿爽 & Gausbon", tap: 590, drag: 103, hold: 100, flick: 27, line: 24 },
+              { level: "AT", rating: 16.5, noteCount: 1074, charterName: "ʇǝzɐƃɐW", charter: "Magazet", tap: 749, drag: 188, hold: 123, flick: 14, line: 24 }]
           },
           {
             id: "stray-soul-around", title: "ストレイソウル・アラウンド", artist: "みーに", illustrator: "伊恩 (青鸟 modified)", releaseDate: "2024/1/19", version: "3.4.2", bpm: 150, duration: 136.02, relation: "Rotaeno", event: "-",
@@ -3351,6 +3444,13 @@
               { level: "EZ", rating: 6.5, noteCount: 328, charterName: "上班睡大觉_Sleepyhead", charter: "XMT小咩兔", tap: 149, drag: 144, hold: 21, flick: 14, line: 24 },
               { level: "HD", rating: 12.4, noteCount: 555, charterName: "上班睡大觉_Sleepyhead", charter: "XMT小咩兔", tap: 343, drag: 146, hold: 20, flick: 46, line: 24 },
               { level: "IN", rating: 15.7, noteCount: 986, charterName: "-Seek A Lnside Truth-", charter: "Salt", tap: 548, drag: 245, hold: 76, flick: 117, line: 24 }]
+          },
+          {
+            id: "omg", title: "OMG", artist: "Dopam!ne vs zEnsEn", illustrator: "古亍壱", releaseDate: "2026/11/20", version: "4.1.0", bpm: 128, duration: 148.13, relation: "TAKUMI³", event: "-",
+            difficulties: [
+              { level: "EZ", rating: 3.5, noteCount: 431, charterName: "Akko", charter: "Akko", tap: 61, drag: 352, hold: 7, flick: 11, line: 6 },
+              { level: "HD", rating: 8.6, noteCount: 466, charterName: "Akko", charter: "Akko", tap: 217, drag: 157, hold: 17, flick: 75, line: 11 },
+              { level: "IN", rating: 15.2, noteCount: 951, charterName: "MAS", charter: "? & Akko & Salt", tap: 568, drag: 199, hold: 123, flick: 61, line: 24 }]
           }
         ]
       },
@@ -3562,7 +3662,7 @@
         ]
       },
       {
-        id: 223, num: "Single Collection", name: "单曲 精选集", songs: [
+        id: 224, num: "Single Collection", name: "单曲 精选集", songs: [
           {
             id: "doppelganger", title: "Doppelganger", artist: "LeaF", illustrator: "海产", releaseDate: "2019/8/31", version: "1.0.0", bpm: 140, duration: 145.72, relation: "-", event: "BOF2013-4",
             difficulties: [
@@ -4647,12 +4747,37 @@
               { level: "EZ", rating: 5.0, noteCount: 294, charterName: "「EZ」Falsus", charter: "Akko", tap: 103, drag: 114, hold: 43, flick: 34, line: 24 },
               { level: "HD", rating: 11.8, noteCount: 630, charterName: "「HD」Falsus", charter: "Akko & 爬爬", tap: 342, drag: 213, hold: 54, flick: 21, line: 24 },
               { level: "IN", rating: 15.1, noteCount: 1063, charterName: "「IN」Falsus", charter: "Likey & Magazet & WinterPT", tap: 405, drag: 453, hold: 148, flick: 57, line: 24 }]
-          },
-
+          }
         ]
       },
       {
-        id: 224, num: "Chapter Other", name: "其他铺面", songs: [
+        id: 223, num: "Chapter EX", name: "vivid/stasis 精选集", songs: [
+          {
+            id: "fixations-toward-the-stars", title: "Fixations Toward the Stars", artist: "Foodbot", illustrator: "AriaL & 57_dayo [edited by Stelli]", releaseDate: "2024/11/29", version: "3.10.2", bpm: 150, duration: 169.61, relation: "vivid/stasis", event: "-",
+            difficulties: [
+              { level: "EZ", rating: 3.5, noteCount: 193, charterName: "Salt", charter: "Salt", tap: 125, drag: 45, hold: 19, flick: 4, line: 8 },
+              { level: "HD", rating: 10.9, noteCount: 491, charterName: "OPENING/Level R", charter: "Rikko", tap: 324, drag: 54, hold: 61, flick: 52, line: 12 },
+              { level: "IN", rating: 14.5, noteCount: 835, charterName: "Salt", charter: "Salt", tap: 375, drag: 329, hold: 107, flick: 24, line: 24 }]
+          },
+          {
+            id: "valor-starcross", title: "valor/starcross", artist: "Lundy vs. Wyvren", illustrator: "AriaL & 57_dayo [edited by Stelli]", releaseDate: "2024/11/29", version: "3.10.2", bpm: 175, duration: 159.78, relation: "vivid/stasis", event: "-",
+            difficulties: [
+              { level: "EZ", rating: 6.5, noteCount: 479, charterName: "vacant/stupiggy", charter: "StupiGGy", tap: 186, drag: 200, hold: 69, flick: 24, line: 5 },
+              { level: "HD", rating: 12.7, noteCount: 835, charterName: "vacant/stupiggy", charter: "StupiGGy", tap: 507, drag: 166, hold: 123, flick: 39, line: 7 },
+              { level: "IN", rating: 15.8, noteCount: 1083, charterName: "vesper/straycat", charter: "JKy", tap: 733, drag: 169, hold: 89, flick: 92, line: 24 }]
+          },
+          {
+            id: "stargazers", title: "STARGAZERS", artist: "proxime()", illustrator: "57_dayo & Stelli", releaseDate: "2026/11/20", version: "4.1.0", bpm: "139.5~325.5", duration: 171.63, relation: "vivid/stasis", event: "-",
+            difficulties: [
+              { level: "EZ", rating: 5.5, noteCount: 385, charterName: "Phigros Chart Team", charter: "Salt & (& ?)", tap: 239, drag: 68, hold: 45, flick: 33, line: 24 },
+              { level: "HD", rating: 11.4, noteCount: 885, charterName: "Phigros Chart Team", charter: "Akko & 爬爬 & Salt (& ?)", tap: 399, drag: 312, hold: 63, flick: 111, line: 24 },
+              { level: "IN", rating: 16.3, noteCount: 1731, charterName: "Phigros Chart Team", charter: "Helabot & Gausbon & StR-1 & Likey & Clutter & Salt & Simon_Axis", tap: 845, drag: 660, hold: 111, flick: 115, line: 24 },
+              { level: "AT", rating: 17.3, noteCount: 1908, charterName: "Phigros Chart Team", charter: "StR-1 & Likey & Algax & Rikko & Simon_Axis & Jeitie & Magazet & Salt", tap: 1093, drag: 334, hold: 249, flick: 232, line: 24 }]
+          }
+        ]
+      },
+      {
+        id: 225, num: "Chapter Other", name: "其他铺面", songs: [
           {
             id: "introduction", title: "Introduction", artist: "姜米條 & ElousΛ.-FZ", illustrator: "L-sp4", releaseDate: "2019/8/31", version: "1.0.0", bpm: 138, duration: 150.02, relation: "Phigros Original", event: "-",
             difficulties: [
@@ -4661,7 +4786,7 @@
         ]
       },
       {
-        id: 225, num: "Chapter SP", name: "愚人节铺面", songs: [
+        id: 226, num: "Chapter SP", name: "愚人节铺面", songs: [
           {
             id: "christmas", title: "Christmas", artist: "姜米條", illustrator: "鯨弑", releaseDate: "2019/12/24", version: "1.2.4", bpm: 125, duration: 65.28, relation: "Special & Original", event: "-",
             difficulties: [
@@ -4921,7 +5046,7 @@
                   <tr>
                     <th>难度</th><th>定数</th><th>物量</th>
                     <th>谱师名义</th><th>谱师</th>
-                    <th>Tap</th><th>Drag</th><th>Hold</th><th>Flick</th><th>Line</th>
+                    <th>Tap</th><th>Drag</th><th>Hold</th><th>Flick</th><th>Line</th><th>噪域</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -4929,6 +5054,15 @@
 
       diffs.forEach(d => {
         const lv = d.level || "?";
+        // 噪域数量映射（只针对这 6 首特定曲子）
+        let noiseCount = "-";
+        if (song.title === "True Home, True World (Rework)") noiseCount = { EZ: 36, HD: 3, IN: 23, SP: 48 }[lv];
+        else if (song.title === "Ametrine") noiseCount = { EZ: 5, HD: 15, IN: 24, AT: 19 }[lv];
+        else if (song.title === "Petrichor") noiseCount = { EZ: 5, HD: 79, IN: 427, AT: 36 }[lv];
+        else if (song.title === "ハテ") noiseCount = { EZ: 1, HD: 13, IN: 781, AT: 14355 }[lv];
+        else if (song.title === "Desultory Signals") noiseCount = { EZ: 3, HD: 170, IN: 27, AT: 160 }[lv];
+        else if (song.title === "Message") noiseCount = { EZ: 24, HD: 16, IN: 142, AT: 1376, SP: 15 }[lv];
+
         html += `
           <tr>
             <td class="lv-${lv.toLowerCase()}">${lv}</td>
@@ -4941,9 +5075,11 @@
             <td>${d.hold || 0}</td>
             <td>${d.flick || 0}</td>
             <td>${d.line || 0}</td>
+            <td>${noiseCount !== undefined ? noiseCount : "-"}</td>
           </tr>
         `;
       });
+
 
       html += `
                 </tbody>
@@ -4957,13 +5093,7 @@
 
       diffs.forEach((d, index) => {
         const lv = d.level || "?";
-        let isActive = "";
-        if (index === 0 && !diffs.find(x => x.level === "IN" || x.level === "AT")) {
-          isActive = "active";
-        } else if (lv === "IN" || (lv === "AT" && !diffs.find(x => x.level === "IN"))) {
-          isActive = "active";
-        }
-        html += `<div class="diff-tab ${isActive}" data-level="${lv}" onclick="switchDiffTab('${lv}')">${lv}</div>`;
+        html += `<div class="diff-tab" data-level="${lv}" onclick="switchDiffTab('${lv}')">${lv}</div>`;
       });
 
       html += `
@@ -4976,9 +5106,10 @@
 
       app.innerHTML = html;
 
-      const activeTab = document.querySelector(".diff-tab.active");
-      if (activeTab) {
-        switchDiffTab(activeTab.getAttribute("data-level"));
+      // 默认显示灰色占位符
+      const container = document.getElementById("sidebar-content");
+      if (container) {
+        container.innerHTML = `<div class="empty-analysis">请点击上方难度标签查看物量分析</div>`;
       }
 
       window.scrollTo(0, 0);
@@ -5561,6 +5692,7 @@
         { title: "Electron", level: "HD", history: [10.4, 9.4] },
         { title: "Electron", level: "IN", history: [13.6, 13.2] },
         { title: "Eradication Catastrophe", level: "IN", history: [12.1, 11.6] },
+        { title: "Exoplanetary Mirage", level: "IN", history: [16.9, 16.8, 16.9] },
         { title: "Final Step!", level: "EZ", history: [6.0, 5.5] },
         { title: "Final Step!", level: "HD", history: [11.8, 11.0] },
         { title: "Final Step!", level: "IN", history: [14.6, 14.3, 14.1] },
@@ -5803,7 +5935,7 @@
         </section>
       `;
     }
-        // ==================== 年度爱曲 ====================
+    // ==================== 年度爱曲 ====================
     function showYearlyFav() {
       const yearlyFavSongs = [
         { title: "雪降り ~雪が降っている~", artist: "AiSS w/ 夜輪 ft. 結月ゆかり", total: 17066, normal: 8332, trueLove: 4367 },
@@ -6176,7 +6308,7 @@
 
       let html = `
         <a class="back-link" onclick="goHome()">← 返回主页</a>
-        <h1 class="page-title">PMT 2026 · 赛况</h1>
+        <h1 class="page-title">PMT 2026 赛况</h1>
         <div class="pmt-bracket-container">
       `;
 
@@ -6363,6 +6495,103 @@
 
     // 监听 app 容器
     observer.observe(document.getElementById("app"), { childList: true, subtree: true });
+    // ==================== 更新日志 & 关于本站 ====================
+
+    function showChangelog() {
+      app.innerHTML = `
+        <a class="back-link" onclick="goHome()">← 返回主页</a>
+        <h1 class="page-title">更新日志</h1>
+        <div class="changelog-container">
+          
+          <div class="log-card">
+            <h3>v1.2.0 中等更新</h3>
+            <ul>
+              <li><strong>曲库全面同步：</strong>跟进官方 4.1.0.1 版本，新增《STARGAZERS》、《OMG》等全新曲目，并补充了《Inverted World》等高难度 AT 谱面。</li>
+              <li><strong>核心数据精修：</strong>补全了第九章部分曲目的「噪域数量（判定线）」数据；新增特定曲目的独立噪域数量展示列。</li>
+              <li><strong>历史模块上线：</strong>新增「年度爱曲」榜单模块，收录玩家票选的年度神曲；完善了「定数变更」记录，精准呈现版本更迭带来的难度浮动（如 Exoplanetary Mirage）。</li>
+              <li><strong>PMT 赛事专区：</strong>深度接入 PMT 2026 赛事数据，上线预选赛 64 人完整成绩单、实时排名榜以及包含详细对战得分的淘汰赛赛况图。</li>
+              <li><strong>视觉与交互重构：</strong>表格新增丝滑的深色自定义滚动条；「物量分析」模块引入“懒加载”交互，默认显示占位图，点击难度标签后才会触发动画渲染，极大提升页面加载性能与视觉体验。</li>
+            </ul>
+          </div>
+
+          <div class="log-card">
+            <h3>v1.1.0 中等更新</h3>
+            <ul>
+              <li><strong>检索系统全面升级：</strong>打破单一章节浏览模式，新增「定数列表」按精确数值筛选、「谱师列表」按名义归类、「BPM 列表」按曲速排序等多维度查询页面。</li>
+              <li><strong>B30 成绩单展示：</strong>全新设计的 B30 模块上线，采用全息玻璃质感卡片，支持展示最高连击、准确率及 φ 评级，带有优雅的悬浮呼吸动画。</li>
+              <li><strong>娱乐模块实装：</strong>上线「猜曲」与「字谜」小游戏，接入全曲库随机抽题系统，供玩家在查数据之余测试自身的“刻入 DNA”程度。</li>
+              <li><strong>侧边栏导航优化：</strong>针对超长曲目列表，引入全局悬浮侧边栏，自动识别当前章节并提供平滑滚动跳转，解决长页面翻找痛点。</li>
+              <li><strong>底层动效引擎重构：</strong>重写页面过渡动画，采用更平滑的缓出曲线（Cubic Bezier），取消夸张的缩放回弹，让章节卡片、曲目列表的入场更加柔和从容。</li>
+            </ul>
+          </div>
+
+          <div class="log-card">
+            <h3>v1.0.0 中等更新</h3>
+            <ul>
+              <li><strong>数据库建立：</strong>完成 Phigros 初始曲库（主线 1-8 章及部分精选集）的基础数据录入，包含曲名、曲师、画师、BPM、时长及所有难度定数。</li>
+              <li><strong>物量数据解析：</strong>首次实现 Tap、Drag、Hold、Flick 等按键类型的分类统计，并加入基础的音符占比进度条可视化分析。</li>
+              <li><strong>详情页与路由设计：</strong>确立基于单页应用（SPA）的路由逻辑（goHome, showChapter, showSong），完成曲目详情页的网格化信息展示及难度表格排布。</li>
+              <li><strong>暗黑视觉体系确立：</strong>定义了一套高对比度、护眼的暗黑模式 CSS 变量（--bg, --accent, --text-dim 等），并加入本地现代黑体（MiSans 等）优先调用，确保全平台字体清晰锐利。</li>
+              <li><strong>响应式适配：</strong>完成基础的响应式布局，确保在手机端与宽屏显示器上均能保持良好的阅读与点击体验。</li>
+            </ul>
+          </div>
+
+        </div>
+      `;
+      window.scrollTo(0, 0);
+    }
+
+    function showAbout() {
+      app.innerHTML = `
+        <a class="back-link" onclick="goHome()">← 返回主页</a>
+        <h1 class="page-title">关于本站</h1>
+        <div class="changelog-container">
+          
+          <div class="log-card" style="border-left-color: var(--text-dim);">
+            <h3>项目简介</h3>
+            <ul>
+              <li>Phigros Wiki 是一个由音游玩家社区自行搭建、维护的查询数据库与资料站。</li>
+              <li>旨在为玩家提供清晰、便捷且极具美感的曲目信息、定数变化、物量分析，以及精彩的赛事记录，致力于成为您身边的 Phigros 助手。</li>
+            </ul>
+          </div>
+
+          <div class="log-card" style="border-left-color: #a855f7;">
+            <h3>制作声明</h3>
+            <ul>
+              <li>本项目使用 <strong>DeepSeek V4.1 Flash</strong>（DeepSeek 官方 API，模型 id: <code>deepseek-flash</code>）辅助制作。</li>
+              <li>源码重构、文档编写、数据整合等环节有相当一部分由<strong>人机协作</strong>完成。人类作者负责提出核心需求、做决定与最终验收。</li>
+              <li>注意：模型输出可能存在偏差或错误，本站所有游戏内数据、定数与机制，<strong>一切以游戏内实测结果为准</strong>。</li>
+            </ul>
+          </div>
+
+          <div class="log-card" style="border-left-color: var(--in);">
+            <h3>免责声明</h3>
+            <ul>
+              <li>Phigros Wiki 是<strong>第三方非官方工具</strong>。</li>
+              <li>本站与 Pigeon Games（Phigros 开发团队）、TeamFlos（Phira 开发团队）均<strong>无任何隶属、授权或赞助关系</strong>。</li>
+              <li>本站不提供游戏破解、修改或下载服务，游戏内一切美术资源、音乐版权均归 Pigeon Games 及各原作者所有。</li>
+            </ul>
+          </div>
+
+          <div class="log-card" style="border-left-color: var(--accent);">
+            <h3>特别鸣谢</h3>
+            <ul>
+              <li><strong>Pigeon Games（鸽游）：</strong>为我们带来了如此优秀、不断进化的音游作品。</li>
+              <li><strong>TeamFlos：</strong>感谢为 Phira 社区及音游生态做出的卓越贡献。</li>
+              <li><strong>所有谱师与曲师：</strong>感谢你们创作的那些让人又爱又恨的阴间谱面。</li>
+            </ul>
+          </div>
+
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+          <a href="https://github.com/charlesluochucky-oss/Chacha-repository/releases" target="_blank" class="rating-btn" style="display: inline-block; text-decoration: none; padding: 12px 30px;">
+            查看完整更新信息 →
+          </a>
+        </div>
+      `;
+      window.scrollTo(0, 0);
+    }
   </script>
 </body>
 
