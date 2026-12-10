@@ -46,6 +46,10 @@
       /* 目录专用颜色 */
       --index-num: #ff2d55;
       /* 浅色模式下编号为粉色 */
+      /* 👇 新增这两行，让导航栏在浅色模式下变白底 */
+      --navbar-bg: rgba(255, 255, 255, 0.85);
+      --navbar-text: #1d1d1f;
+
     }
 
     * {
@@ -58,15 +62,13 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-
-      /* 👇 换成这行（优先调用本地更好看的现代黑体） 👇 */
       font-family: "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
-
       line-height: 1.6;
-
-      /* 👇 加上这两行，让黑底白字不再发虚、边缘更清晰 👇 */
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      
+      /* 👇 加上这一行，彻底干掉横向滚动条 */
+      overflow-x: hidden; 
     }
 
     a {
@@ -79,7 +81,7 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1300px;
       margin: 0 auto;
       padding: 0 24px
     }
@@ -88,7 +90,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(13, 13, 15, .85);
+      background: var(--navbar-bg, rgba(13, 13, 15, .85));
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border)
     }
@@ -103,7 +105,7 @@
     .brand {
       font-weight: 700;
       font-size: 16px;
-      color: var(--text);
+      color: var(--navbar-text, var(--text));
       letter-spacing: .5px;
       cursor: pointer
     }
@@ -117,7 +119,7 @@
       display: flex;
       gap: 4px;
       font-size: 14px;
-      color: var(--text-dim)
+      color: var(--navbar-text, var(--text-dim))
     }
 
     .nav-item {
@@ -130,7 +132,7 @@
       gap: 4px;
       padding: 8px 12px;
       border-radius: 8px;
-      color: var(--text-dim);
+      color: var(--navbar-text, var(--text-dim));
       cursor: pointer;
       user-select: none;
       transition: background .15s, color .15s
@@ -190,10 +192,11 @@
     }
 
     main {
-      padding: 40px 24px 80px;
-      min-height: calc(100vh - 56px - 65px)
+      padding: 40px 24px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
     }
-
     .home {
       display: flex;
       flex-direction: column;
@@ -1489,7 +1492,9 @@
     .sub-dropdown {
       position: absolute;
       top: 0;
-      left: 100%;
+      /* 👇 改成 right: 100%，让它往左边弹出，就不会超出屏幕了 */
+      right: 100%; 
+      left: auto;
       min-width: 120px;
       padding: 6px;
       background: var(--bg-card);
@@ -1498,8 +1503,15 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
       opacity: 0;
       visibility: hidden;
-      transform: translateX(-4px);
+      transform: translateX(4px); /* 动画方向也要反过来 */
       transition: opacity .15s, transform .15s, visibility .15s;
+    }
+
+    /* 动画效果的修改 */
+    .sub-nav-item:hover .sub-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
     }
 
     /* 鼠标悬停在二级菜单时，展开三级菜单 */
@@ -2139,7 +2151,8 @@
       border-color: var(--accent);
       color: var(--text);
     }
-        /* 全局悬浮主题切换按钮 */
+
+    /* 全局悬浮主题切换按钮 */
     #global-theme-toggle {
       position: fixed;
       bottom: 30px;
@@ -2159,10 +2172,27 @@
       z-index: 9999;
       transition: all 0.3s ease;
     }
+
     #global-theme-toggle:hover {
       transform: scale(1.1);
       border-color: var(--accent);
       box-shadow: 0 6px 20px rgba(78, 161, 255, 0.4);
+    }
+
+    html,
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #app {
+      flex-grow: 1;
+    }
+
+    .footer {
+      margin-top: auto;
+      /* 把页脚死死压在底部 */
     }
   </style>
 </head>
@@ -2201,7 +2231,7 @@
           <div class="dropdown">
             <!-- 二级菜单项 -->
             <div class="sub-nav-item">
-              <a class="sub-nav-trigger">PMT 赛况 <span class="caret" style="float: right; margin-top: 4px;">▶</span></a>
+              <a class="sub-nav-trigger">PMT 赛况 <span class="caret" style="float: right; margin-top: 4px;"></span></a>
               <!-- 三级菜单列表 -->
               <div class="sub-dropdown">
                 <a onclick="showPMT2026Preview()">预选</a>
@@ -2232,8 +2262,8 @@
   <footer class="footer">
     <div class="container"><span>© Pigeon Games · Phigros Wiki</span></div>
 
-      <!-- 全局悬浮主题切换按钮 -->
-  <button id="global-theme-toggle" onclick="toggleTheme()">🌓</button>
+    <!-- 全局悬浮主题切换按钮 -->
+    <button id="global-theme-toggle" onclick="toggleTheme()">🌓</button>
   </footer>
 
   <script>
@@ -2461,7 +2491,7 @@
               { level: "EZ", rating: 3.0, noteCount: 210, charterName: "亚树见希子 & 百九十八", charter: "亚树见希子 & 百九十八", tap: 91, drag: 92, hold: 27, flick: 0, line: 1 },
               { level: "HD", rating: 8.9, noteCount: 394, charterName: "亚树见希子 & 百九十八", charter: "亚树见希子 & 百九十八", tap: 284, drag: 95, hold: 12, flick: 3, line: 4 },
               { level: "IN", rating: 12.7, noteCount: 523, charterName: "亚树见希子 & 百九十八", charter: "亚树见希子 & 百九十八", tap: 370, drag: 125, hold: 5, flick: 23, line: 8 },
-              { level: "AT", rating: 15.0, noteCount: 808, charterName: "WinterPT & Rikko", charter: "WinterPT & Rikko", tap: 409, drag: 291, hold: 51, flick: 57, line: 24 }]
+              { level: "AT", rating: 15.0, noteCount: 808, charterName: "WinterPT & Rikko", charter: "WinterPT & Rikko", tap: 409, drag: 291, hold: 51, flick: 57, line: 24, noiseCount: 27 }]
           }
         ]
       },
@@ -3735,11 +3765,11 @@
           {
             id: "stargazers", title: "STARGAZERS", artist: "proxime()", illustrator: "57_dayo & Stelli", releaseDate: "2026/11/20", version: "4.1.0", bpm: "139.5~325.5", duration: 171.63, relation: "vivid/stasis", event: "-",
             difficulties: [
-              { level: "EZ", rating: 5.5, noteCount: 385, charterName: "Phigros Chart Team", charter: "Salt & (& ?)", tap: 239, drag: 68, hold: 45, flick: 33, line: 24 },
-              { level: "HD", rating: 11.4, noteCount: 885, charterName: "Phigros Chart Team", charter: "Akko & 爬爬 & Salt (& ?)", tap: 399, drag: 312, hold: 63, flick: 111, line: 24 },
-              { level: "IN", rating: 16.3, noteCount: 1731, charterName: "Phigros Chart Team", charter: "Helabot & Gausbon & StR-1 & Likey & Clutter & Salt & Simon_Axis", tap: 845, drag: 660, hold: 111, flick: 115, line: 24 },
-              { level: "AT", rating: 17.3, noteCount: 1908, charterName: "Phigros Chart Team", charter: "StR-1 & Likey & Algax & Rikko & Simon_Axis & Jeitie & Magazet & Salt", tap: 1093, drag: 334, hold: 249, flick: 232, line: 24 }]
-          }
+              { level: "EZ", rating: 5.5, noteCount: 385, charterName: "Phigros Chart Team", charter: "Phigros Chart Team", tap: 239, drag: 68, hold: 45, flick: 33, line: 24 },
+              { level: "HD", rating: 11.4, noteCount: 885, charterName: "Phigros Chart Team", charter: "Phigros Chart Team", tap: 399, drag: 312, hold: 63, flick: 111, line: 24 },
+              { level: "IN", rating: 16.3, noteCount: 1731, charterName: "Phigros Chart Team", charter: "Phigros Chart Team", tap: 845, drag: 660, hold: 111, flick: 115, line: 24 },
+              { level: "AT", rating: 17.3, noteCount: 1908, charterName: "Phigros Chart Team", charter: "Phigros Chart Team", tap: 1093, drag: 334, hold: 249, flick: 232, line: 24 }]
+          },
         ]
       },
       {
@@ -4832,7 +4862,7 @@
         ]
       },
       {
-        id: 225, num: "Chapter Other", name: "其他铺面", songs: [
+        id: 225, num: "Chapter Other", name: "其他谱面", songs: [
           {
             id: "introduction", title: "Introduction", artist: "姜米條 & ElousΛ.-FZ", illustrator: "L-sp4", releaseDate: "2019/8/31", version: "1.0.0", bpm: 138, duration: 150.02, relation: "Phigros Original", event: "-",
             difficulties: [
@@ -4841,7 +4871,7 @@
         ]
       },
       {
-        id: 226, num: "Chapter SP", name: "愚人节铺面", songs: [
+        id: 226, num: "Chapter SP", name: "愚人节谱面", songs: [
           {
             id: "christmas", title: "Christmas", artist: "姜米條", illustrator: "鯨弑", releaseDate: "2019/12/24", version: "1.2.4", bpm: 125, duration: 65.28, relation: "Special & Original", event: "-",
             difficulties: [
@@ -4977,7 +5007,7 @@
       </section>
     `;
       window.scrollTo(0, 0);
-      
+
       // 👇 强行隐藏左侧悬浮按钮
       const trigger = document.getElementById("side-nav-trigger");
       if (trigger) trigger.style.display = "none";
@@ -6573,6 +6603,15 @@
         <div class="changelog-container">
           
           <div class="log-card">
+            <h3>v1.2.1 小型更新</h3>
+            <ul>
+              <li><strong>Bug 修复：</strong>修复了全站所有页面底部存在多余空白间距的问题。</li>
+              <li><strong>Bug 修复：</strong>修正了“Chapter Other（其他谱面）”在「曲目一览」中的编号显示，现在会正确显示为 <code>O-01</code> 等格式，不再折行。</li>
+              <li><strong>文本精简：</strong>针对《STARGAZERS》等拥有超长谱师团队名单的曲目，统一将名义简写为 “Phigros Chart Team”，修复了详情页文字溢出撑破卡片的问题。</li>
+            </ul>
+          </div>
+
+          <div class="log-card">
             <h3>v1.2.0 大型更新</h3>
             <ul>
               <li><strong>全局视觉与主题重构：</strong>引入全局「暗黑/浅色」双主题无缝切换，右下角常驻悬浮按钮，所有页面（包括曲目、B30、赛事等）皆可一键切换，全面适配苹果/现代无衬线字体。</li>
@@ -6676,7 +6715,7 @@
       // 生成快速跳转的锚点数据
       let quickJumpHtml = ``;
       let groupsHtml = ``;
-      
+
       let chapterCounter = 1; // 用于 EX 章节的 E1, E2...
       let singleCounter = 1;  // 用于单曲的 S001, S002...
       let spCounter = 1;      // 用于 SP 的 SP01, SP02...
@@ -6704,10 +6743,9 @@
           prefix = `SP`;
           groupTitle = ch.num;
         } else {
-          prefix = `EX-${ch.id}`;
+          prefix = `O`; // 代表 Other
           groupTitle = ch.num;
         }
-
         return { ch, prefix, groupTitle, anchorId };
       });
 
@@ -6719,7 +6757,7 @@
         if (pc.groupTitle.includes("Chapter EX") || pc.groupTitle.includes("Single")) {
           displayName = displayName.replace("精选集", "").trim();
         }
-        
+
         quickJumpHtml += `<a href="#${pc.anchorId}" class="index-jump-btn">${pc.groupTitle} ${displayName}</a>`;
       });
       quickJumpHtml += `</div>`;
@@ -6744,6 +6782,8 @@
             } else if (prefix === "SP") {
               numStr = `SP${spCounter.toString().padStart(2, '0')}`;
               spCounter++;
+            } else if (prefix === "O") {
+              numStr = `O-${(index + 1).toString().padStart(2, '0')}`;
             } else if (prefix.startsWith("C") || prefix.startsWith("S") || prefix.startsWith("E")) {
               numStr = `${prefix}-${(index + 1).toString().padStart(2, '0')}`;
             } else {
